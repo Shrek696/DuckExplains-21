@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        Will the storm damage the laptop?
+  5. Card 2        Risk considers likelihood and impact
+  6. Card 3        How serious is the risk?
+  7. Card 4        Can the duck reduce the risk?
+  8. Card 5        What helps us understand risk?
+  9. Card 6        Risk considers likelihood and impact
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is risk? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is risk?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+    <symbol id="laptop" viewBox="0 0 100 100"><path d="M22 14H78Q86 14 86 22V72H14V22Q14 14 22 14Z" fill="#fff"/><rect x="20" y="20" width="60" height="46" rx="3" fill="#24262d"/><path d="M2 72H98V76Q98 86 88 86H12Q2 86 2 76Z" fill="#b9bcc4"/><path d="M2 78H98Q97 86 88 86H12Q3 86 2 78Z" fill="#000" opacity=".17"/><path d="M40 72H60V73Q60 77 56 77H44Q40 77 40 73Z" fill="#7d8798"/></symbol>
+    <symbol id="umbrella" viewBox="0 0 100 100"><path d="M50 4V12" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M50 44V84Q50 95 60 95Q70 95 70 85" fill="none" stroke="#ff8a1f" stroke-width="7" stroke-linecap="round"/><path d="M4 52C6 26 25 9 50 9C75 9 94 26 96 52Q88 44 80.5 44Q73 44 65 52Q58 44 50 44Q42 44 35 52Q27 44 19.5 44Q12 44 4 52Z" fill="#ff3d7f"/><path d="M50 9C41 18 35 34 35 52Q42 44 50 44Q58 44 65 52C65 34 59 18 50 9Z" fill="#fff"/><path d="M4 52C5 46 7 40 9 36Q50 24 91 36C93 40 95 46 96 52Q88 44 80.5 44Q73 44 65 52Q58 44 50 44Q42 44 35 52Q27 44 19.5 44Q12 44 4 52Z" fill="#000" opacity=".13"/><path d="M17 31C21 24 27 19 33 17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></symbol>
+    <symbol id="document" viewBox="0 0 100 100"><path d="M22 4H62L84 26V88Q84 96 76 96H22Q14 96 14 88V12Q14 4 22 4Z" fill="#fff"/><path d="M62 4L84 26H68Q62 26 62 20Z" fill="#b9bcc4"/><path d="M14 84Q49 92 84 84V88Q84 96 76 96H22Q14 96 14 88Z" fill="#000" opacity=".13"/><path d="M27 22H50" fill="none" stroke="#3f8cff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 40H71M27 54H71M27 68H58" fill="none" stroke="#b9bcc4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="backup-back" viewBox="0 0 100 100"><path d="M17 38H83L95 54H5Z" fill="#17336b"/></symbol>
+    <symbol id="backup-front" viewBox="0 0 100 100"><path d="M7 54H93V86Q93 95 84 95H16Q7 95 7 86Z" fill="#3f8cff"/><rect x="3" y="50" width="94" height="10" rx="4" fill="#7db4ff"/><path d="M7 84Q50 92 93 84V86Q93 95 84 95H16Q7 95 7 86Z" fill="#000" opacity=".17"/><path d="M40 72A11 11 0 1 0 50 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M53 58V74L42 66Z" fill="#fff"/></symbol>
+    <symbol id="backup" viewBox="0 0 100 100"><use href="#backup-back" x="0" y="0" width="100" height="100"/><use href="#document" x="24" y="4" width="52" height="52"/><use href="#backup-front" x="0" y="0" width="100" height="100"/></symbol>
+    <symbol id="dark-cloud" viewBox="0 0 100 100"><path d="M26 82C12 82 3 73 3 61C3 50 12 43 23 44C23 29 35 18 50 18C64 18 74 27 76 39C89 38 97 48 97 60C97 73 88 82 74 82Z" fill="#7d8798"/><path d="M5 68C24 78 76 78 95 68C92 77 84 82 74 82H26C15 82 8 77 5 68Z" fill="#000" opacity=".25"/><path d="M33 40C35 33 41 28 48 27" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></symbol>
+    <symbol id="drop" viewBox="0 0 100 100"><path d="M50 5Q82 46 82 65A32 32 0 0 1 18 65Q18 46 50 5Z" fill="#3fd8ff"/><path d="M33 66Q34 78 45 82" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></symbol>
+    <symbol id="cloud" viewBox="0 0 100 100"><use href="#dark-cloud" x="0" y="-14" width="100" height="100"/><path d="M56 56L36 80H49L43 98L66 73H53L62 56Z" fill="#ffd91a" stroke="#ffd91a" stroke-width="3" stroke-linejoin="round"/><use href="#drop" x="12" y="72" width="20" height="20"/><use href="#drop" x="72" y="72" width="20" height="20"/></symbol>
+    <symbol id="room" viewBox="0 0 400 270"><path d="M322 80H346V130H322Z" fill="#8f4a1c"/><path d="M150 262V142L265 62L380 142V262Z" fill="#1f3157"/><path d="M150 150V256M380 150V256" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M145 252H385V260Q385 266 379 266H151Q145 266 145 260Z" fill="#cf8a48"/><use href="#document" x="246" y="92" width="40" height="40"/><use href="#document" x="284" y="104" width="34" height="34"/></symbol>
+    <symbol id="roof-hole" viewBox="0 0 400 270"><path d="M140 148L170 126.400M241 75.300L265 58L390 148" fill="none" stroke="var(--accent)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M163 119L183 107L180 117L192 118L178 135ZM233 68L222 80L231 83L226 94L248 84Z" fill="var(--accent)"/></symbol>
+    <symbol id="patch" viewBox="0 0 400 270"><g transform="rotate(-35.750 206 101)"><rect x="150" y="87" width="112" height="28" rx="5" fill="#cf8a48"/><path d="M150 106H262V110Q262 115 257 115H155Q150 115 150 110Z" fill="#000" opacity=".17"/><circle cx="161" cy="97" r="3.500" fill="#fff"/><circle cx="251" cy="97" r="3.500" fill="#fff"/></g></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: what is risk?">
+
+  <section id="card-1">
+    <h1>Will the storm damage the laptop?</h1>
+    <button class="scene-button" aria-label="Tap the cloud">
+      <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <use href="#room" x="0" y="0" width="400" height="270"/><use href="#laptop" x="164" y="176" width="88" height="88"/><g class="before"><g class="hopper"><g transform="translate(620 0) scale(-1 1)"><use href="#duck" x="246" y="128" width="128" height="125.9"/></g></g></g><g class="after"><g class="hopper"><g transform="translate(620 0) scale(-1 1)"><g class="worried"><use href="#duck" x="246" y="128" width="128" height="125.9"/><g class="sweat"><use href="#drop" x="284.4" y="140.8" width="15.4" height="15.4"/><use href="#drop" x="274.2" y="160" width="15.4" height="15.4"/><use href="#drop" x="351" y="133.1" width="15.4" height="15.4"/></g></g></g></g></g><g class="after"><g class="leak"><g class="rain" style="--wait:0s"><use href="#drop" x="198" y="118" width="20" height="20"/></g><g class="rain" style="--wait:0.2s"><use href="#drop" x="208" y="150" width="20" height="20"/></g><g class="rain" style="--wait:0.4s"><use href="#drop" x="190" y="158" width="20" height="20"/></g></g></g><use href="#roof-hole" x="0" y="0" width="400" height="270"/><g class="after"><g><g class="rain" style="--wait:0s"><use href="#drop" x="118" y="84" width="20" height="20"/></g><g class="rain" style="--wait:0.2s"><use href="#drop" x="142" y="74" width="20" height="20"/></g><g class="rain" style="--wait:0.4s"><use href="#drop" x="128" y="118" width="20" height="20"/></g></g></g><g class="approach" style="--from-x:-112px;--from-y:8px"><use href="#dark-cloud" x="112" y="-16" width="122" height="122"/></g>
+    </svg>
+    </button>
+    <p aria-live="polite">Tap the cloud</p>
+  </section>
+
+  <section id="card-2">
+    <h2>Risk considers likelihood and impact</h2>
+    <div class="combine"><div class="indicators">
+      <div><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M12 63a38 38 0 0 1 76 0" fill="none" stroke="#b994ff" stroke-width="14" stroke-linecap="round"/><path d="M50 63L66 34" stroke="white" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="63" r="8" fill="white"/></svg><b>Likelihood</b>How likely is it?</div>
+      <div><svg viewBox="0 0 100 80" aria-hidden="true"><rect x="10" y="46" width="21" height="24" rx="5" fill="#42ed9d"/><rect x="40" y="30" width="21" height="40" rx="5" fill="#ffca45"/><rect x="70" y="10" width="21" height="60" rx="5" fill="#ff7171"/></svg><b>Impact</b>How bad could it be?</div>
+    </div><div class="matrix" role="img" aria-label="One example. Likelihood increases upwards. Impact increases to the right.">
+      <b class="vertical">Likelihood</b>
+      <span>High</span><i class="medium"></i><i class="high"></i><i class="high target high-risk"></i>
+      <span>Medium</span><i class="low"></i><i class="medium target medium-risk"></i><i class="high"></i>
+      <span>Low</span><i class="low target small-risk"></i><i class="low"></i><i class="medium"></i>
+      <span></span><span>Low</span><span>Medium</span><span>High</span>
+      <b class="horizontal">Impact</b>
+    </div></div>
+    <button class="action-btn">Combine</button>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-3">
+    <h2>How serious is the risk?</h2>
+    <div class="matrix" role="img" aria-label="One example. Likelihood increases upwards. Impact increases to the right.">
+      <b class="vertical">Likelihood</b>
+      <span>High</span><i class="medium"></i><i class="high"></i><i class="high target high-risk"></i>
+      <span>Medium</span><i class="low"></i><i class="medium target medium-risk"></i><i class="high"></i>
+      <span>Low</span><i class="low target small-risk"></i><i class="low"></i><i class="medium"></i>
+      <span></span><span>Low</span><span>Medium</span><span>High</span>
+      <b class="horizontal">Impact</b>
+    </div>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">Small risk</button>
+      <button data-side="1" aria-pressed="false">Medium risk</button>
+      <button data-side="2" aria-pressed="false">High risk</button>
+    </div>
+    <p aria-live="polite">One simple model. Tap a risk.</p>
+  </section>
+
+  <section id="card-4">
+    <h2>Can the duck reduce the risk?</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="always"><use href="#room" x="0" y="0" width="400" height="270"/><use href="#laptop" x="164" y="176" width="88" height="88"/><g class="hopper"><g transform="translate(620 0) scale(-1 1)"><g class="worried"><use href="#duck" x="246" y="128" width="128" height="125.9"/><g class="sweat"><use href="#drop" x="284.4" y="140.8" width="15.4" height="15.4"/><use href="#drop" x="274.2" y="160" width="15.4" height="15.4"/><use href="#drop" x="351" y="133.1" width="15.4" height="15.4"/></g></g></g></g><g class="leak"><g class="rain" style="--wait:0s"><use href="#drop" x="198" y="118" width="20" height="20"/></g><g class="rain" style="--wait:0.2s"><use href="#drop" x="208" y="150" width="20" height="20"/></g><g class="rain" style="--wait:0.4s"><use href="#drop" x="190" y="158" width="20" height="20"/></g></g><use href="#roof-hole" x="0" y="0" width="400" height="270"/><g><g class="rain" style="--wait:0s"><use href="#drop" x="118" y="84" width="20" height="20"/></g><g class="rain" style="--wait:0.2s"><use href="#drop" x="142" y="74" width="20" height="20"/></g><g class="rain" style="--wait:0.4s"><use href="#drop" x="128" y="118" width="20" height="20"/></g></g><use href="#dark-cloud" x="112" y="-16" width="122" height="122"/><g class="patch"><use href="#patch" x="0" y="0" width="400" height="270"/></g><g class="copy"><use href="#backup" x="0" y="146" width="124" height="124"/></g></g>
+    </svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">Repair roof</button>
+      <button data-side="1" aria-pressed="false">Back up</button>
+    </div>
+    <div class="effects"><span>Likelihood</span><span>Impact</span></div>
+    <p aria-live="polite"></p>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>What helps us understand risk?</h2>
+    <svg class="scene" viewBox="-80 -40 560 426" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <g class="flying-thing"><use href="#umbrella" x="-30" y="76" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#cloud" x="66" y="-36" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#backup" x="314" y="66" width="118" height="118"/></g>
+      <use href="#box-front"/>
+      <text class="number-word ink" x="203" y="323" font-size="42">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers">
+      <button id="right-answer" data-feedback="Right! Consider chance and consequences.">Likelihood and impact</button>
+      <button id="wrong-answer" data-feedback="Nope. Likelihood matters too.">Only the price</button>
+    </div>
+    <p id="card-5-text" aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#umbrella" x="169" y="275" width="64" height="64"/>
+    </svg>
+    <h2>Risk considers likelihood and impact</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../index.html">All lessons</a>
+      <button id="play-again">Play again</button>
+    </div>
+    <small>Five cybersecurity concepts learned!</small>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>

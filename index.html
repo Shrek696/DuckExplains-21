@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Top           the big duck, the title and Start
+  4. Lessons       one card for each lesson
+  5. Other parts   links to the other lessons
+  6. Bottom line   free, no download, no account
+
+  Try it: change "Start" to "Go!" and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="How cybersecurity works for people who hate reading. Tap, swipe, done.">
+  <meta name="theme-color" content="#000000">
+  <title>DuckExplains 21: How cybersecurity works for TikTok brains</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+      <g class="duck-hat">
+        <path d="M112 38L140 -20L170 34C152 26 130 28 112 38Z" fill="#ff3d7f"/>
+        <path d="M124 14L158 12M132 -4L149 -4" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="140" cy="-19" r="8" fill="#fff"/>
+      </g>
+    </symbol>
+    <symbol id="umbrella" viewBox="0 0 100 100"><path d="M50 4V12" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M50 44V84Q50 95 60 95Q70 95 70 85" fill="none" stroke="#ff8a1f" stroke-width="7" stroke-linecap="round"/><path d="M4 52C6 26 25 9 50 9C75 9 94 26 96 52Q88 44 80.5 44Q73 44 65 52Q58 44 50 44Q42 44 35 52Q27 44 19.5 44Q12 44 4 52Z" fill="#ff3d7f"/><path d="M50 9C41 18 35 34 35 52Q42 44 50 44Q58 44 65 52C65 34 59 18 50 9Z" fill="#fff"/><path d="M4 52C5 46 7 40 9 36Q50 24 91 36C93 40 95 46 96 52Q88 44 80.5 44Q73 44 65 52Q58 44 50 44Q42 44 35 52Q27 44 19.5 44Q12 44 4 52Z" fill="#000" opacity=".13"/><path d="M17 31C21 24 27 19 33 17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></symbol>
+    <symbol id="broken" viewBox="0 0 100 100"><g transform="rotate(22 71 48)"><path d="M33 40V37Q33 20 52 20Q71 20 71 37V50" fill="none" stroke="#b9bcc4" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="14" y="43" width="72" height="53" rx="12" fill="#ffd91a"/><path d="M14 78Q50 90 86 78V84Q86 96 74 96H26Q14 96 14 84Z" fill="#000" opacity=".17"/><path d="M24 62V58Q24 53 29 53H33" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M46 42H60L53 56L64 66L52 78L58 97H48L42 77L53 66L41 56Z" fill="#24262d"/></symbol>
+    <symbol id="shield" viewBox="0 0 100 100"><path d="M50 4Q68 16 90 17V47Q90 80 50 97Q10 80 10 47V17Q32 16 50 4Z" fill="#42ed9d"/><path d="M50 4Q68 16 90 17V47Q90 80 50 97Z" fill="#000" opacity=".17"/><path d="M20 45V26Q30 25 38 21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M30 50L45 65L71 35" fill="none" stroke="#0b0d14" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="dark-cloud" viewBox="0 0 100 100"><path d="M26 82C12 82 3 73 3 61C3 50 12 43 23 44C23 29 35 18 50 18C64 18 74 27 76 39C89 38 97 48 97 60C97 73 88 82 74 82Z" fill="#7d8798"/><path d="M5 68C24 78 76 78 95 68C92 77 84 82 74 82H26C15 82 8 77 5 68Z" fill="#000" opacity=".25"/><path d="M33 40C35 33 41 28 48 27" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></symbol>
+    <symbol id="drop" viewBox="0 0 100 100"><path d="M50 5Q82 46 82 65A32 32 0 0 1 18 65Q18 46 50 5Z" fill="#3fd8ff"/><path d="M33 66Q34 78 45 82" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></symbol>
+    <symbol id="cloud" viewBox="0 0 100 100"><use href="#dark-cloud" x="0" y="-14" width="100" height="100"/><path d="M56 56L36 80H49L43 98L66 73H53L62 56Z" fill="#ffd91a" stroke="#ffd91a" stroke-width="3" stroke-linejoin="round"/><use href="#drop" x="12" y="72" width="20" height="20"/><use href="#drop" x="72" y="72" width="20" height="20"/></symbol>
+    <symbol id="chest-front" viewBox="0 0 100 100"><path d="M6 46H94V87Q94 95 86 95H14Q6 95 6 87Z" fill="#cf8a48"/><path d="M6 46H20V95H14Q6 95 6 87ZM80 46H94V87Q94 95 86 95H80ZM6 46H94V55H6Z" fill="#ffca45"/><path d="M6 84Q50 92 94 84V87Q94 95 86 95H14Q6 95 6 87Z" fill="#000" opacity=".17"/></symbol>
+    <symbol id="chest-lid" viewBox="0 0 100 100"><path d="M6 46V36Q6 14 28 14H72Q94 14 94 36V46Z" fill="#cf8a48"/><path d="M6 46V36Q6 18 20 15V46ZM94 46V36Q94 18 80 15V46Z" fill="#ffca45"/><path d="M6 38H94V48H6Z" fill="#ffca45"/><path d="M28 23H56" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/><rect x="41" y="38" width="18" height="22" rx="5" fill="#ffca45" stroke="#8f4a1c" stroke-width="3"/><circle cx="50" cy="49" r="3.500" fill="#4a2810"/></symbol>
+    <symbol id="chest" viewBox="0 0 100 100"><use href="#chest-front" x="0" y="0" width="100" height="100"/><use href="#chest-lid" x="0" y="0" width="100" height="100"/></symbol>
+  </defs>
+</svg>
+
+<main>
+
+  <header>
+    <button id="big-duck" aria-label="Tap the duck">
+      <svg viewBox="0 -26 240 236" aria-hidden="true"><use href="#duck" y="-26" width="240" height="236"/></svg>
+    </button>
+    <h1>How cybersecurity works for TikTok brains</h1>
+    <a class="start-button" href="cybersecurity/index.html">Start</a>
+  </header>
+
+  <nav class="lessons" aria-label="Lessons">
+    <a class="lesson cybersecurity-lesson" href="cybersecurity/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <circle cx="255" cy="140" r="150"/><use href="#shield" x="146" y="30" width="218" height="218"/><use href="#duck" x="0" y="150" width="190" height="186.8"/>
+      </svg>
+      <h2>1. What is cybersecurity?</h2>
+    </a>
+    <a class="lesson asset-lesson" href="asset/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <circle cx="255" cy="140" r="150"/><use href="#chest" x="146" y="30" width="218" height="218"/><use href="#duck" x="0" y="150" width="190" height="186.8"/>
+      </svg>
+      <h2>2. What is an asset?</h2>
+    </a>
+    <a class="lesson threat-lesson" href="threat/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <circle cx="255" cy="140" r="150"/><use href="#cloud" x="146" y="30" width="218" height="218"/><use href="#duck" x="0" y="150" width="190" height="186.8"/>
+      </svg>
+      <h2>3. What is a threat?</h2>
+    </a>
+    <a class="lesson vulnerability-lesson" href="vulnerability/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <circle cx="255" cy="140" r="150"/><use href="#broken" x="146" y="30" width="218" height="218"/><use href="#duck" x="0" y="150" width="190" height="186.8"/>
+      </svg>
+      <h2>4. What is a vulnerability?</h2>
+    </a>
+    <a class="lesson risk-lesson" href="risk/index.html">
+      <svg viewBox="0 0 400 340" aria-hidden="true">
+        <circle cx="255" cy="140" r="150"/><use href="#umbrella" x="146" y="30" width="218" height="218"/><use href="#duck" x="0" y="150" width="190" height="186.8"/>
+      </svg>
+      <h2>5. What is risk?</h2>
+    </a>
+  </nav>
+
+  <div class="other-parts">
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains/">Part 1</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-2/">Part 2</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-3/">Part 3</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-4/">Part 4</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-5/">Part 5</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-6/">Part 6</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-7/">Part 7</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-8/">Part 8</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-9/">Part 9</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-10/">Part 10</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-11/">Part 11</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-12/">Part 12</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-13/">Part 13</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-14/">Part 14</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-15/">Part 15</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-16/">Part 16</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-17/">Part 17</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-18/">Part 18</a>
+    <a class="part-button" href="https://shrek696.github.io/DuckExplains-19/">Part 19</a>
+  </div>
+
+  <footer>Free. No download. No account.</footer>
+
+</main>
+
+</body>
+</html>
