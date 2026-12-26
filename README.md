@@ -123,6 +123,7 @@ No real security scans are performed.
 - [Part 19](https://shrek696.github.io/DuckExplains-19/): internet,
   IP addresses, DNS, routers and data packets
 - [Part 22](https://shrek696.github.io/DuckExplains-22/): malware, viruses, Trojans, ransomware and spyware
+- [Part 23](https://shrek696.github.io/DuckExplains-23/): password security
 
 ---
 
