@@ -122,6 +122,7 @@ No real security scans are performed.
   rows, columns, primary keys and foreign keys
 - [Part 19](https://shrek696.github.io/DuckExplains-19/): internet,
   IP addresses, DNS, routers and data packets
+- [Part 22](https://shrek696.github.io/DuckExplains-22/): malware, viruses, Trojans, ransomware and spyware
 
 ---
 
