@@ -124,6 +124,7 @@ No real security scans are performed.
   IP addresses, DNS, routers and data packets
 - [Part 22](https://shrek696.github.io/DuckExplains-22/): malware, viruses, Trojans, ransomware and spyware
 - [Part 23](https://shrek696.github.io/DuckExplains-23/): password security
+- [Part 24](https://shrek696.github.io/DuckExplains-24/): how encryption works
 
 ---
 
